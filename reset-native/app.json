@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "Detalize CRM",
+    "slug": "detalize-crm",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "scheme": "detalizeapp",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#040404"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.detalize.app",
+      "associatedDomains": [
+        "applinks:reset-estetica.vercel.app"
+      ]
+    },
+    "android": {
+      "package": "com.detalize.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#040404",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "reset-estetica.vercel.app",
+              "pathPrefix": "/"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Permitir $(PRODUCT_NAME) usar Face ID para login rapido."
+        }
+      ],
+      "expo-image-picker"
+    ]
+  }
+}

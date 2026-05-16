@@ -1,0 +1,4 @@
+project_id = "iwvpnubmluyvahdaygwx"
+
+[functions.send-reactivation-notifications]
+verify_jwt = false

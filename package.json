@@ -1,0 +1,13 @@
+{
+  "name": "root",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "cd dashboard-novo && npm run dev",
+    "build": "cd dashboard-novo && npm install --legacy-peer-deps && npm run build && rm -rf ../dist && cp -r dist ../dist",
+    "build:dev": "cd dashboard-novo && npm install --legacy-peer-deps && npm run build:dev && rm -rf ../dist && cp -r dist ../dist",
+    "preview": "cd dashboard-novo && npm run preview",
+    "lint": "cd dashboard-novo && npm run lint",
+    "postinstall": "cd dashboard-novo && npm install --legacy-peer-deps"
+  }
+}

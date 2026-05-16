@@ -1,0 +1,662 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Reset Estetica Automotiva - Premium Design System
+   Brand: #040404 (black) + #fff000 (yellow)
+   Fonts: Inter (body) + Montserrat (headings)
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 40 10% 97%;
+    --foreground: 0 0% 5%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 5%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 5%;
+
+    --primary: 56 100% 50%;
+    --primary-foreground: 0 0% 2%;
+    --primary-glow: 56 100% 58%;
+
+    --secondary: 40 8% 92%;
+    --secondary-foreground: 0 0% 15%;
+
+    --muted: 40 8% 92%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 56 80% 46%;
+    --accent-foreground: 0 0% 2%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 8% 88%;
+    --input: 40 8% 88%;
+    --ring: 56 100% 50%;
+
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(56 100% 50%), hsl(48 100% 52%));
+    --gradient-subtle: linear-gradient(180deg, hsl(40 10% 97%), hsl(40 8% 94%));
+    --shadow-card: 0 1px 3px hsl(0 0% 0% / 0.06), 0 1px 2px hsl(0 0% 0% / 0.04);
+    --shadow-elevated: 0 10px 40px -8px hsl(0 0% 0% / 0.1);
+
+    --sidebar-background: 0 0% 2%;
+    --sidebar-foreground: 40 10% 90%;
+    --sidebar-primary: 56 100% 50%;
+    --sidebar-primary-foreground: 0 0% 2%;
+    --sidebar-accent: 56 100% 50% / 0.08;
+    --sidebar-accent-foreground: 40 10% 95%;
+    --sidebar-border: 0 0% 100% / 0.06;
+    --sidebar-ring: 56 100% 50%;
+
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-heading: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  }
+
+  .dark {
+    /* ─── Figma-app exact match: #040404 base + #0c0c0c cards ──── */
+    --background: 0 0% 1.6%;
+    --foreground: 240 5% 96%;
+
+    --card: 0 0% 4.7%;
+    --card-foreground: 240 5% 96%;
+
+    --popover: 0 0% 4.7%;
+    --popover-foreground: 240 5% 96%;
+
+    --primary: 56 100% 50%;
+    --primary-foreground: 0 0% 2%;
+    --primary-glow: 56 100% 60%;
+
+    --secondary: 0 0% 3.1%;
+    --secondary-foreground: 240 5% 90%;
+
+    --muted: 0 0% 3.1%;
+    --muted-foreground: 240 4% 46%;
+
+    --accent: 56 80% 46%;
+    --accent-foreground: 0 0% 2%;
+
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 10%;
+    --input: 0 0% 10%;
+    --ring: 56 100% 50%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(56 100% 50%), hsl(48 100% 45%));
+    --gradient-subtle: linear-gradient(135deg, #0c0c0c, #080808);
+    --shadow-card: 0 1px 3px hsl(0 0% 0% / 0.3), 0 4px 16px hsl(0 0% 0% / 0.2);
+    --shadow-elevated: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+    --sidebar-background: 0 0% 2%;
+    --sidebar-foreground: 40 10% 90%;
+    --sidebar-primary: 56 100% 50%;
+    --sidebar-primary-foreground: 0 0% 2%;
+    --sidebar-accent: 56 100% 50% / 0.08;
+    --sidebar-accent-foreground: 40 10% 95%;
+    --sidebar-border: 0 0% 100% / 0.06;
+    --sidebar-ring: 56 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
+  /* Selection color */
+  ::selection {
+    background: hsl(56 100% 50% / 0.25);
+    color: inherit;
+  }
+}
+
+/* ─── Premium Effects ──────────────────────────────────────────── */
+
+@layer utilities {
+  .sidebar-transition {
+    transition: width 200ms ease, padding 200ms ease, opacity 150ms ease;
+  }
+
+  /* Glass morphism */
+  .glass {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(16px) saturate(1.8);
+    -webkit-backdrop-filter: blur(16px) saturate(1.8);
+  }
+
+  .glass-strong {
+    background: hsl(var(--card) / 0.85);
+    backdrop-filter: blur(24px) saturate(2);
+    -webkit-backdrop-filter: blur(24px) saturate(2);
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(56 100% 50%), hsl(48 100% 62%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Neon glow effects */
+  .glow-sm {
+    box-shadow: 0 0 8px hsl(56 100% 50% / 0.15),
+                0 0 20px hsl(56 100% 50% / 0.05);
+  }
+
+  .glow-md {
+    box-shadow: 0 0 12px hsl(56 100% 50% / 0.2),
+                0 0 40px hsl(56 100% 50% / 0.08);
+  }
+
+  .glow-lg {
+    box-shadow: 0 0 20px hsl(56 100% 50% / 0.25),
+                0 0 60px hsl(56 100% 50% / 0.1),
+                0 0 100px hsl(56 100% 50% / 0.05);
+  }
+
+  /* Gradient border */
+  .border-gradient {
+    border: 1px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+  }
+
+  .border-gradient::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, hsl(56 100% 50% / 0.4), transparent 60%, hsl(56 100% 50% / 0.2));
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* Noise texture overlay */
+  .noise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    border-radius: inherit;
+  }
+
+  /* Animated background gradient */
+  .bg-animated-gradient {
+    background: linear-gradient(
+      -45deg,
+      hsl(56 100% 50% / 0.05),
+      hsl(220 15% 6% / 0.05),
+      hsl(56 80% 46% / 0.05),
+      hsl(220 15% 9% / 0.05)
+    );
+    background-size: 400% 400%;
+    animation: gradient-shift 8s ease infinite;
+  }
+
+  /* Subtle hover lift */
+  .hover-lift {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  /* Stagger animation delays */
+  .stagger-1 { animation-delay: 0.05s; }
+  .stagger-2 { animation-delay: 0.1s; }
+  .stagger-3 { animation-delay: 0.15s; }
+  .stagger-4 { animation-delay: 0.2s; }
+  .stagger-5 { animation-delay: 0.25s; }
+  .stagger-6 { animation-delay: 0.3s; }
+  .stagger-7 { animation-delay: 0.35s; }
+  .stagger-8 { animation-delay: 0.4s; }
+}
+
+/* ─── Scrollbar Styling ──────────────────────────────────────── */
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.15);
+  border-radius: 2px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.3);
+}
+
+/* Global subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.3);
+}
+
+/* ─── Card hover effects ─────────────────────────────────────── */
+
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border: 1px solid hsl(var(--border));
+}
+
+.card-hover:hover {
+  border-color: hsl(56 100% 50% / 0.2);
+  box-shadow: 0 4px 24px -4px hsl(56 100% 50% / 0.08),
+              0 0 0 1px hsl(56 100% 50% / 0.05);
+  transform: translateY(-1px);
+}
+
+/* ─── Table row hover ────────────────────────────────────────── */
+
+.table-row-hover {
+  transition: background 0.15s ease;
+}
+.table-row-hover:hover {
+  background: hsl(56 100% 50% / 0.04);
+}
+
+/* ─── Button premium effects ─────────────────────────────────── */
+
+.btn-primary-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary-glow::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, hsl(56 100% 50% / 0.6), hsl(56 100% 50% / 0.2), hsl(56 100% 50% / 0.6));
+  border-radius: inherit;
+  z-index: -1;
+  filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-primary-glow:hover::before {
+  opacity: 1;
+}
+
+/* ─── Dark Theme: Form Elements ─────────────────────────────── */
+
+.dark input,
+.dark textarea,
+.dark select,
+.dark [role="combobox"] {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.dark input:focus,
+.dark textarea:focus,
+.dark select:focus,
+.dark [role="combobox"]:focus {
+  border-color: rgba(255, 240, 0, 0.3) !important;
+  box-shadow: 0 0 0 2px rgba(255, 240, 0, 0.1), 0 0 12px rgba(255, 240, 0, 0.05);
+  outline: none;
+}
+
+/* ─── Dark Theme: Buttons ───────────────────────────────────── */
+
+.dark button[class*="bg-primary"] {
+  background: #fff000 !important;
+  color: #040404 !important;
+  font-weight: 700;
+  border: none;
+}
+
+.dark button[class*="bg-primary"]:hover {
+  background: #e6d900 !important;
+  box-shadow: 0 0 20px rgba(255, 240, 0, 0.25);
+}
+
+/* Outline buttons */
+.dark button[class*="border-input"] {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dark button[class*="border-input"]:hover {
+  border-color: rgba(255, 240, 0, 0.2);
+  background: rgba(255, 240, 0, 0.05);
+}
+
+/* ─── Dark Theme: Tables ────────────────────────────────────── */
+
+.dark table {
+  --tw-border-opacity: 1;
+}
+
+.dark thead tr {
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.dark thead th {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.dark tbody tr {
+  border-color: rgba(255, 255, 255, 0.04) !important;
+  transition: background 0.15s ease;
+}
+
+.dark tbody tr:hover {
+  background: rgba(255, 240, 0, 0.03) !important;
+}
+
+/* ─── Dark Theme: Tabs ──────────────────────────────────────── */
+
+.dark [role="tablist"] {
+  background: #0a0a0a !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 0.5rem;
+  padding: 3px;
+}
+
+.dark [role="tab"] {
+  color: rgba(255, 255, 255, 0.4);
+  border-radius: 0.375rem;
+  transition: all 0.2s ease;
+}
+
+.dark [role="tab"]:hover {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.dark [role="tab"][data-state="active"] {
+  background: rgba(255, 240, 0, 0.1) !important;
+  color: #fff000 !important;
+  font-weight: 600;
+  box-shadow: 0 0 12px rgba(255, 240, 0, 0.08);
+}
+
+/* ─── Dark Theme: Dialogs ───────────────────────────────────── */
+
+.dark [role="dialog"] {
+  background: #0c0c0c !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+/* ─── Dark Theme: Select Dropdowns ──────────────────────────── */
+
+.dark [role="listbox"] {
+  background: #0c0c0c !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5) !important;
+}
+
+.dark [role="option"]:hover,
+.dark [role="option"][data-highlighted] {
+  background: rgba(255, 240, 0, 0.08) !important;
+  color: #fff000;
+}
+
+.dark [role="option"][data-state="checked"] {
+  color: #fff000;
+}
+
+/* ─── Dark Theme: Badges ────────────────────────────────────── */
+
+.dark [class*="badge"][class*="destructive"] {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.dark [class*="badge"][class*="secondary"] {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.6);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.dark [class*="badge"][class*="outline"] {
+  border-color: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ─── Dark Theme: Skeletons ─────────────────────────────────── */
+
+.dark [class*="animate-pulse"] {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* ─── Dark Theme: Cards (shadcn Card fallback) ──────────────── */
+
+.dark [class*="bg-card"] {
+  background: #0c0c0c;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Dark Theme: Popover ───────────────────────────────────── */
+
+.dark [data-radix-popper-content-wrapper] [role="dialog"],
+.dark [data-radix-popper-content-wrapper] > div {
+  background: #0c0c0c !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* ─── Dark Theme: Calendar/DatePicker ───────────────────────── */
+
+.dark [class*="rdp"],
+.dark .rdp {
+  --rdp-accent-color: #fff000;
+  --rdp-background-color: rgba(255, 240, 0, 0.1);
+}
+
+/* ─── Dark Theme: Toast ─────────────────────────────────────── */
+
+.dark [data-sonner-toaster] [data-sonner-toast] {
+  background: #0c0c0c !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* ─── Input focus glow ───────────────────────────────────────── */
+
+input:focus, textarea:focus, select:focus {
+  box-shadow: 0 0 0 2px hsl(56 100% 50% / 0.15);
+}
+
+/* ─── Page background pattern ────────────────────────────────── */
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(hsl(var(--border) / 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--border) / 0.5) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-dot-pattern {
+  background-image: radial-gradient(circle, hsl(var(--border)) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ─── Dark Premium Form Controls (global override) ─────────────── */
+/* Force dark color scheme so native pickers (date/time/select) render dark */
+.dark {
+  color-scheme: dark;
+}
+.dark input,
+.dark select,
+.dark textarea {
+  color-scheme: dark;
+  background-color: rgba(255, 255, 255, 0.04);
+  color: #f5f5f5;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Native <select> + <option> dark styling (fixes white dropdown lists) */
+.dark select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23fff000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px;
+  padding-right: 32px !important;
+}
+.dark select option,
+.dark select optgroup {
+  background-color: #0c0c0c !important;
+  color: #f5f5f5 !important;
+  padding: 8px !important;
+}
+.dark select option:hover,
+.dark select option:focus,
+.dark select option:checked {
+  background: linear-gradient(0deg, rgba(255,240,0,0.18), rgba(255,240,0,0.18)) !important;
+  color: #fff000 !important;
+}
+
+/* Date / time picker indicator: invert the calendar/clock icon in dark mode */
+.dark input[type="date"]::-webkit-calendar-picker-indicator,
+.dark input[type="time"]::-webkit-calendar-picker-indicator,
+.dark input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+.dark input[type="month"]::-webkit-calendar-picker-indicator,
+.dark input[type="week"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(1.2) sepia(1) hue-rotate(15deg) saturate(8);
+  cursor: pointer;
+  opacity: 0.85;
+}
+.dark input[type="date"]::-webkit-calendar-picker-indicator:hover,
+.dark input[type="time"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* Number input spinners — dim in dark */
+.dark input[type="number"]::-webkit-inner-spin-button,
+.dark input[type="number"]::-webkit-outer-spin-button {
+  filter: invert(1);
+  opacity: 0.5;
+}
+
+/* Search input clear "X" dark */
+.dark input[type="search"]::-webkit-search-cancel-button {
+  filter: invert(1);
+  opacity: 0.6;
+}
+
+/* Autofill: kill the white background Chrome injects */
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:hover,
+.dark input:-webkit-autofill:focus,
+.dark textarea:-webkit-autofill,
+.dark select:-webkit-autofill {
+  -webkit-text-fill-color: #f5f5f5 !important;
+  -webkit-box-shadow: 0 0 0 1000px #0c0c0c inset !important;
+  caret-color: #fff000;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Focus ring — premium yellow glow */
+.dark input:focus,
+.dark textarea:focus,
+.dark select:focus {
+  outline: none;
+  border-color: rgba(255, 240, 0, 0.55) !important;
+  box-shadow:
+    0 0 0 3px rgba(255, 240, 0, 0.12),
+    0 0 18px -2px rgba(255, 240, 0, 0.25) !important;
+}
+
+/* shadcn SelectContent / DropdownMenuContent / PopoverContent in dark */
+.dark [data-radix-popper-content-wrapper] [role="listbox"],
+.dark [data-radix-popper-content-wrapper] [role="menu"],
+.dark [data-radix-select-content],
+.dark [data-radix-dropdown-menu-content],
+.dark [data-radix-popover-content] {
+  background-color: #0c0c0c !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #f5f5f5 !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6) !important;
+}
+.dark [data-radix-select-item],
+.dark [data-radix-dropdown-menu-item] {
+  color: #f5f5f5 !important;
+}
+.dark [data-radix-select-item][data-highlighted],
+.dark [data-radix-select-item]:hover,
+.dark [data-radix-dropdown-menu-item][data-highlighted],
+.dark [data-radix-dropdown-menu-item]:hover {
+  background: rgba(255, 240, 0, 0.12) !important;
+  color: #fff000 !important;
+}
+.dark [data-radix-select-item][data-state="checked"] {
+  color: #fff000 !important;
+}
+
+/* Custom scrollbar — premium dark */
+.dark ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.dark ::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.10);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 240, 0, 0.35);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+.dark * {
+  scrollbar-color: rgba(255,255,255,0.12) transparent;
+  scrollbar-width: thin;
+}
